@@ -1,7 +1,7 @@
 # ==========================================
 # ETAPA 1: Builder (Usando uv puro sobre Debian)
 # ==========================================
-FROM ghcr.io/astral-sh/uv:0.13 AS builder
+FROM ghcr.io/astral-sh/uv:0.13-trixie-slim AS builder
 
 # Optimizaciones de uv para entornos Docker
 ENV UV_COMPILE_BYTECODE=1 \
