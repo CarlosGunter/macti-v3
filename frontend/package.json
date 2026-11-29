@@ -33,7 +33,7 @@
     "zustand": "5.0.16"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.16",
+    "@biomejs/biome": "2.6.9",
     "@tailwindcss/postcss": "4.1.18",
     "@types/better-sqlite3": "9.6.0",
     "@types/node": "24.19.4",
