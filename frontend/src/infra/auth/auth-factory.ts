@@ -84,3 +84,38 @@ const genericAuthInstance = betterAuth({
     nextCookies(),
   ],
 });
+
+type AuthInstance = ReturnType<typeof getAuthInstance>;
+
+/**
+ * Obtiene el access token vigente de un proveedor OAuth (por ejemplo, `"keycloak"`)
+ * para la sesión activa representada por los encabezados de la petición.
+ *
+ * En Better Auth >= 1.7, `getAccessToken` requiere el identificador interno de la cuenta
+ * (`accountId`), por lo que primero se consultan las cuentas vinculadas mediante
+ * `listUserAccounts` y se resuelve la cuenta asociada al `providerId` solicitado.
+ *
+ * @param auth Instancia de Better Auth configurada para el instituto.
+ * @param headers Encabezados HTTP de la solicitud con las cookies de sesión.
+ * @param providerId Identificador del proveedor OAuth (por defecto `"keycloak"`).
+ * @returns El `accessToken` vigente o `undefined` si no existe cuenta vinculada.
+ */
+export async function getProviderAccessToken(
+  auth: AuthInstance,
+  headers: Headers,
+  providerId = "keycloak",
+): Promise<string | undefined> {
+  const accounts = await auth.api.listUserAccounts({ headers });
+  const providerAccount = accounts.find((account) => account.providerId === providerId);
+
+  if (!providerAccount) {
+    return undefined;
+  }
+
+  const tokens = await auth.api.getAccessToken({
+    headers,
+    body: { accountId: providerAccount.id },
+  });
+
+  return tokens.accessToken;
+}
