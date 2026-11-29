@@ -55,7 +55,7 @@ backend/
 
 ### Prerrequisitos
 
-- Python >= 3.12
+- Python >= 3.15
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (gestor de paquetes de Python)
 
 ### 1. Configuración de Variables de Entorno

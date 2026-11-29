@@ -4,7 +4,7 @@ Este archivo contiene las pautas, tecnologías y reglas específicas para los ag
 
 ## 🛠️ Tecnologías y Herramientas
 
-- **Lenguaje**: Python >= 3.12.
+- **Lenguaje**: Python >= 3.15.
 - **Gestión de Entorno y Dependencias**: [uv](https://astral.sh/uv/) (Astral).
 - **Framework Web**: FastAPI (estándar).
 - **Formateador y Linter**: Ruff (configurado en `pyproject.toml`).
