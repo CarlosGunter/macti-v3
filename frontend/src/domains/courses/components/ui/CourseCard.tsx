@@ -38,7 +38,7 @@ export default function CourseCard({
   const cleanDescription = stripHtml(description) || "Curso MACTI.";
 
   return (
-    <div className="bg-card border-slate-800/80 rounded-[2rem] overflow-hidden shadow-xl flex h-full flex-col transform hover:-translate-y-1 hover:border-black hover:shadow-md transition-all duration-200">
+    <div className="bg-card border-slate-800/80 rounded-[2rem] overflow-hidden shadow-xl flex h-full flex-col transform hover:-translate-y-1 hover:border-black hover:shadow-md transition-all duration-200 animate-scroll-show">
       <div className="bg-white flex flex-col items-center justify-center border-b border-slate-800/80 aspect-4/3">
         <Image
           src={imageUrl || FallbackImage}

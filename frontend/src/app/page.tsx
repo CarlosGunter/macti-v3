@@ -33,7 +33,7 @@ export default function Home() {
           </div>
         </div>
         <div className="lg:col-span-5 flex justify-center items-center">
-          <Quetzalcoatl className="w-auto h-auto object-cover rounded-[2.5rem] shadow-xl" />
+          <Quetzalcoatl className="w-auto h-auto object-cover rounded-[2.5rem] shadow-xl animate-in fade-in zoom-in-90 slide-in-from-bottom-6 duration-700 ease-out fill-mode-both" />
         </div>
       </main>
     </>
