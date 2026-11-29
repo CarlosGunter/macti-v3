@@ -83,12 +83,12 @@ graph TD
 ## 📋 4. Desglose de Etapas
 
 ### Stage 1: `dependencies`
-- **Base**: `node:24.17.0-slim`
+- **Base**: `node:24.22.3-slim`
 - **Propósito**: Instalar las dependencias de `pnpm` utilizando congelamiento de versiones (`--frozen-lockfile`).
 - **Optimización**: Utiliza `--mount=type=cache,target=/root/.local/share/pnpm/store` para reutilizar el almacenamiento virtual de `pnpm` en construcciones subsecuentes.
 
 ### Stage 2: `builder`
-- **Base**: `node:24.17.0-slim`
+- **Base**: `node:24.22.3-slim`
 - **Propósito**: Ejecutar la compilación optimizada de Next.js (`pnpm build`).
 - **Puntos Clave**:
   - Inyección explícita de `NEXT_PUBLIC_*` requeridas por el compilador en esta etapa.
@@ -107,7 +107,7 @@ process.env.NEXT_PHASE === "phase-production-build" // PHASE_PRODUCTION_BUILD
 El código de MACTI utiliza esta variable como un interruptor de seguridad (*build switch*): cuando detecta que se está ejecutando el comando de compilación dentro del Dockerfile, devuelve instancias ligeras simuladas (`genericAuthInstance`) sin tocar la base de datos ni servicios externos, permitiendo que la imagen Docker se construya de forma hermética, predecible y reproducible en cualquier entorno de CI/CD.
 
 ### Stage 3: `runner` (Entorno de Producción)
-- **Base**: `node:24.17.0-slim`
+- **Base**: `node:24.22.3-slim`
 - **Propósito**: Servidor de producción en ejecución ligera.
 - **Seguridad**: Se ejecuta bajo el usuario del sistema no privilegiado `USER node`.
 - **Estructura copiada**:

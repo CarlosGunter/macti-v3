@@ -29,7 +29,7 @@ Una API de alto rendimiento que proporciona la lógica de negocio y los servicio
 Para el correcto funcionamiento local del monorrepo, asegúrate de contar con los siguientes entornos y gestores de paquetes:
 
 - **Git** para el control de versiones.
-- **Node.js** (versión >= 18.17.0) y **pnpm** (para gestionar el Frontend).
+- **Node.js** (versión 24.22.x) y **pnpm** (para gestionar el Frontend).
 - **Python** (versión >= 3.8) y **uv** (para gestionar el Backend).
 
 ### 📦 Instalación de Gestores de Paquetes

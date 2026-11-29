@@ -28,7 +28,7 @@ graph TD
     end
 
     subgraph Job2 ["Job 2: quality"]
-        NodeSetup["Configurar Node.js 24 + pnpm"]
+        NodeSetup["Configurar Node.js 24.22.x + pnpm"]
         BiomeCheck["Biome CI - Linter y Formato"]
     end
 
@@ -56,7 +56,7 @@ graph TD
 - Retorna `should_run=true` si se detectan cambios en [frontend/](file:///f:/dev/web/macti-monorepo/frontend) o en el archivo de workflow del frontend.
 
 #### 2. `quality` (Control de Calidad con Biome)
-- Inicializa Node.js 24 y `pnpm v10`.
+- Inicializa Node.js 24.22.x y `pnpm v10`.
 - Ejecuta `pnpm exec biome ci ./src` para validar reglas estrictas de linter y formateador de código TypeScript/React.
 
 #### 3. `build-and-push` (Compilación Standalone y Registro de Imagen)
