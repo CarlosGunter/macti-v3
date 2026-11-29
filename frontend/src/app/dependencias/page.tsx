@@ -12,8 +12,8 @@ export default function Dependencias() {
             Explorar Dependencias
           </h2>
           <section className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-            {Object.entries(institutes).map(([key, institute]) => (
-              <InstituteCard key={key} {...institute} />
+            {Object.entries(institutes).map(([key, institute], index) => (
+              <InstituteCard key={key} index={index} {...institute} />
             ))}
           </section>
         </main>
