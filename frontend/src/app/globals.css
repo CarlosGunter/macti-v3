@@ -120,8 +120,8 @@
 
 @keyframes show {
   from {
-    opacity: 0.8;
-    scale: 90%;
+    opacity: 0.5;
+    scale: 95%;
   }
 
   to {
