@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import CienciasNucleares from "@/assets/logos/Ciencias_Nucleares.png";
 import CienciasLogo from "@/assets/logos/CienciasLogo";
 import GeofisicaLogo from "@/assets/logos/GeofisicaUNAM";
@@ -21,7 +22,7 @@ export function Footer() {
           />
         </div>
 
-        <div className="text-center">
+        <div className="text-center space-y-1.5">
           <p className="font-bold text-base sm:text-sm tracking-wide">
             <span className="block lg:inline">Proyecto MACTI</span>
             <span className="hidden lg:inline"> | </span>
@@ -29,6 +30,14 @@ export function Footer() {
             <span className="hidden lg:inline"> | </span>
             <span className="block lg:inline">© 2026</span>
           </p>
+          <div>
+            <Link
+              href="/politica-de-cookies"
+              className="text-sm underline underline-offset-4 hover:text-accent transition"
+            >
+              Política de Cookies
+            </Link>
+          </div>
         </div>
 
         <div className="flex items-center gap-6 justify-center md:justify-end">
