@@ -1,7 +1,7 @@
 # ==========================================
 # ETAPA 1: Builder (Usando uv puro sobre Debian)
 # ==========================================
-FROM ghcr.io/astral-sh/uv:trixie-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.13 AS builder
 
 # Optimizaciones de uv para entornos Docker
 ENV UV_COMPILE_BYTECODE=1 \
@@ -13,7 +13,7 @@ ENV UV_PYTHON_INSTALL_DIR=/python \
     UV_PYTHON_PREFERENCE=only-managed
 
 # 1. uv descarga e instala Python de manera independiente
-RUN uv python install 3.12
+RUN uv python install 3.15
 
 WORKDIR /app
 

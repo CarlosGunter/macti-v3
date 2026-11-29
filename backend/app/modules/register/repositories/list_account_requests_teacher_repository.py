@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from pydantic import EmailStr
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
@@ -52,18 +53,17 @@ class ListTeacherAccountRequestsRepository:
         page: int,
         limit: int,
     ) -> Select[
-        tuple[
-            int,
-            str,
-            str,
-            str,
-            AccountRoleEnum,
-            InstitutesEnum,
-            int,
-            RequestStatusEnum,
-            str,
-            str,
-        ]
+        int,
+        str,
+        str,
+        EmailStr,
+        AccountRoleEnum,
+        InstitutesEnum,
+        int,
+        RequestStatusEnum,
+        str,
+        str,
+        *tuple[Any, ...],
     ]:
         """Construye la consulta para listar solicitudes de docentes con paginación."""
         status_order = self._build_status_order()

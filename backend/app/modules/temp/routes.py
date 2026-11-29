@@ -200,7 +200,7 @@ async def clear_user_data(
             if kc_lookup.found and kc_lookup.user and "id" in kc_lookup.user:
                 try:
                     kc_id = UUID(str(kc_lookup.user["id"]))
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     kc_id = None
 
         if kc_id:

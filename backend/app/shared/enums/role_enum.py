@@ -6,10 +6,10 @@ Estos roles determinan los permisos de acceso, las capacidades de creación de
 cursos y el flujo de aprobación que debe seguir cada solicitud.
 """
 
-from enum import Enum
+from enum import StrEnum
 
 
-class AccountRoleEnum(str, Enum):
+class AccountRoleEnum(StrEnum):
     """
     Enumeración de los roles de usuario permitidos.
 

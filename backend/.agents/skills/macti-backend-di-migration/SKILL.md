@@ -68,7 +68,9 @@ Este skill define el estándar y procedimiento para migrar controladores con mé
 # controllers/user_controller.py
 class UserController:
     @staticmethod
-    async def get_user_status(institute: InstitutesEnum, current_user: CurrentUser, db: Session) -> UserStatusResponse:
+    async def get_user_status(
+        institute: InstitutesEnum, current_user: CurrentUser, db: Session
+    ) -> UserStatusResponse:
         repo = UserRepository(db)
         is_valid = UserController._validate_user(current_user, institute)
         data = repo.get_by_id(current_user.auth_id)
@@ -78,6 +80,7 @@ class UserController:
     def _validate_user(current_user: CurrentUser, institute: InstitutesEnum) -> bool:
         return current_user.email.endswith(f"@{institute.value}.unam.mx")
 
+
 # routes.py
 @router.get("/status", response_model=UserStatusResponse)
 async def get_user_status(
@@ -85,7 +88,9 @@ async def get_user_status(
     current_user: CurrentUser = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> UserStatusResponse:
-    return await UserController.get_user_status(institute=institute, current_user=current_user, db=db)
+    return await UserController.get_user_status(
+        institute=institute, current_user=current_user, db=db
+    )
 ```
 
 ### ✅ Después (Clase con Inyección de Dependencias)
@@ -108,7 +113,9 @@ class UserController:
 
     def __init__(
         self,
-        institute: Annotated[InstitutesEnum, Query(..., description="Instituto del usuario")],
+        institute: Annotated[
+            InstitutesEnum, Query(..., description="Instituto del usuario")
+        ],
         current_user: Annotated[CurrentUser, Depends(get_current_user)],
         db: Annotated[Session, Depends(get_db)],
     ):
@@ -134,6 +141,7 @@ from .controllers.user_controller import UserController
 from .schemas import UserStatusResponse
 
 router = APIRouter(prefix="/users", tags=["Usuarios"])
+
 
 @router.get("/status", response_model=UserStatusResponse)
 async def get_user_status(

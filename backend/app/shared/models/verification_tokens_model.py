@@ -55,7 +55,7 @@ class VerificationToken(Base):
     is_used: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     # Relación bidireccional con el modelo de autenticación (1:1)
-    auth: Mapped["Auth"] = relationship("Auth", back_populates="verification_token")
+    auth: Mapped[Auth] = relationship("Auth", back_populates="verification_token")
 
     def __repr__(self):
         """Representación legible para logs de depuración."""

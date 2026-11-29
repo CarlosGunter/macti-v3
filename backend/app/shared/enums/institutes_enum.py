@@ -5,10 +5,10 @@
 # para la selección dinámica de bases de datos, instancias de Moodle
 # y reinos (Realms) de Keycloak.
 
-from enum import Enum
+from enum import StrEnum
 
 
-class InstitutesEnum(str, Enum):
+class InstitutesEnum(StrEnum):
     """
     Enumeración de los institutos soportados por la plataforma.
 

@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from pydantic import EmailStr
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
@@ -63,7 +64,7 @@ class ListAccountRequestsRepository:
         filters: list[ColumnElement[bool]],
         page: int,
         limit: int,
-    ) -> Select[tuple[int, int, str, str, str, RequestStatusEnum, AccountRoleEnum]]:
+    ) -> Select[int, int, str, str, EmailStr, RequestStatusEnum, AccountRoleEnum]:
         """Construye la consulta con ordenamiento y paginación para solicitudes de alumnos."""
         status_order = self._build_status_order()
         offset = (page - 1) * limit

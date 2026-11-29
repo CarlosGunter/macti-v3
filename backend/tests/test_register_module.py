@@ -161,10 +161,10 @@ class TestRegisterControllers(unittest.IsolatedAsyncioTestCase):
                 Enum(InstitutesEnum), nullable=False
             )
             is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-            profile: Mapped["TestProfile"] = relationship(
+            profile: Mapped[TestProfile] = relationship(
                 back_populates="auth", uselist=False
             )
-            student_course_requests: Mapped[list["TestStudentRequest"]] = relationship(
+            student_course_requests: Mapped[list[TestStudentRequest]] = relationship(
                 back_populates="auth"
             )
 
@@ -179,7 +179,7 @@ class TestRegisterControllers(unittest.IsolatedAsyncioTestCase):
             role: Mapped[AccountRoleEnum] = mapped_column(
                 Enum(AccountRoleEnum), nullable=False
             )
-            auth: Mapped["TestAuth"] = relationship(back_populates="profile")
+            auth: Mapped[TestAuth] = relationship(back_populates="profile")
 
         class TestStudentRequest(TestBase):
             __tablename__ = "student_course_requests"
@@ -191,7 +191,7 @@ class TestRegisterControllers(unittest.IsolatedAsyncioTestCase):
             status: Mapped[RequestStatusEnum] = mapped_column(
                 Enum(RequestStatusEnum), nullable=False
             )
-            auth: Mapped["TestAuth"] = relationship(
+            auth: Mapped[TestAuth] = relationship(
                 back_populates="student_course_requests"
             )
 
