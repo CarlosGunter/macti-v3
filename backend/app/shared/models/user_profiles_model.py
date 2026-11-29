@@ -54,7 +54,7 @@ class UserProfile(Base):
     )
 
     # Relación inversa hacia el modelo de autenticación
-    auth: Mapped["Auth"] = relationship("Auth", back_populates="profile")
+    auth: Mapped[Auth] = relationship("Auth", back_populates="profile")
 
     def __repr__(self):
         """Retorna una representación legible del objeto de perfil."""

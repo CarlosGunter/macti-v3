@@ -1,4 +1,3 @@
-import { genericOAuthClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { getInstituteUrl } from "@/shared/utils/institute-url";
@@ -25,7 +24,6 @@ const createInstituteAuthClient = (institute: string) => {
         }
       },
     },
-    plugins: [genericOAuthClient()],
   });
 };
 
@@ -41,9 +39,7 @@ const authClientCache = new Map<string, AuthClient>();
  */
 export const getAuthClient = (institute: string) => {
   if (isBuildPhase) {
-    return createAuthClient({
-      plugins: [genericOAuthClient()],
-    });
+    return createAuthClient({});
   }
 
   const cachedClient = authClientCache.get(institute);

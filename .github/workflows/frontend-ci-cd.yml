@@ -14,7 +14,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}-frontend
-  NODE_VERSION: "24"
+  NODE_VERSION: "24.22.x"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

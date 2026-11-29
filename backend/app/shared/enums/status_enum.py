@@ -4,10 +4,10 @@
 # en el sistema MACTI. Actúa como el controlador de flujo para las acciones
 # administrativas y los disparadores de servicios externos (Email, Keycloak, Moodle).
 
-from enum import Enum
+from enum import StrEnum
 
 
-class RequestStatusEnum(str, Enum):
+class RequestStatusEnum(StrEnum):
     """
     Enumeración de los estados de una solicitud de curso.
 

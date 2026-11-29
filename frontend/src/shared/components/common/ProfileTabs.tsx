@@ -4,7 +4,7 @@ import CreateCourseRequestAutenticatedDialog from "@/domains/courses/components/
 import ListEnrolledCourses from "@/domains/courses/components/ListEnrolledCourses";
 import ListCourseRequestsTeachers from "@/domains/users/components/ListCourseRequestsTeachers";
 import { checkAndStoreAdminPrivilege } from "@/domains/users/services/checkIsAdmin";
-import { getAuthInstance } from "@/infra/auth/auth-factory";
+import { getAuthInstance, getProviderAccessToken } from "@/infra/auth/auth-factory";
 import type { InstitutesType } from "@/shared/config/institutes";
 import { selectIsAdmin, usePrivilegeStore } from "@/shared/stores/privilegeStore";
 import { tryCatch } from "@/shared/utils/try-catch";
@@ -36,13 +36,10 @@ export default async function ProfileTabs({ institute, activeTab }: ProfileTabsP
   const incomingHeaders = await headers();
 
   const tokenResult = await tryCatch(
-    auth.api.getAccessToken({
-      headers: incomingHeaders,
-      body: { providerId: "keycloak" },
-    }),
+    getProviderAccessToken(auth, incomingHeaders, "keycloak"),
   );
 
-  const accessToken = tokenResult.data?.accessToken;
+  const accessToken = tokenResult.data;
   if (accessToken) {
     await tryCatch(checkAndStoreAdminPrivilege(institute, accessToken));
   }

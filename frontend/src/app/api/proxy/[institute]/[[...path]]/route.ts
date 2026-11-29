@@ -2,7 +2,7 @@ import { toNextJsHandler } from "better-auth/next-js";
 import { headers as NextHeaders } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { checkAndStoreAdminPrivilege } from "@/domains/users/services/checkIsAdmin";
-import { getAuthInstance } from "@/infra/auth/auth-factory";
+import { getAuthInstance, getProviderAccessToken } from "@/infra/auth/auth-factory";
 import type { InstitutesType } from "@/shared/config/institutes";
 import { usePrivilegeStore } from "@/shared/stores/privilegeStore";
 import { getInstituteUrl } from "@/shared/utils/institute-url";
@@ -154,19 +154,17 @@ async function getSessionWithAccessToken(auth: AuthInstance) {
       return null;
     }
 
-    const keycloakAccessToken = await auth.api
-      .getAccessToken({
-        headers: incomingHeaders,
-        body: { providerId: "keycloak" },
-      })
-      .then((tokens) => tokens.accessToken)
-      .catch((err) => {
-        console.error(
-          "[getSessionWithAccessToken] Error obteniendo access token de Keycloak:",
-          err,
-        );
-        return undefined;
-      });
+    const keycloakAccessToken = await getProviderAccessToken(
+      auth,
+      incomingHeaders,
+      "keycloak",
+    ).catch((err) => {
+      console.error(
+        "[getSessionWithAccessToken] Error obteniendo access token de Keycloak:",
+        err,
+      );
+      return undefined;
+    });
 
     if (!keycloakAccessToken) {
       await auth.api.signOut({ headers: incomingHeaders }).catch((err) => {

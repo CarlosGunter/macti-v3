@@ -163,7 +163,7 @@ class UserEnrolledCoursesController:
 
             try:
                 course_id = int(raw_id) if raw_id is not None else None
-            except (ValueError, TypeError):
+            except ValueError, TypeError:
                 course_id = None
 
             course_item: Any = course

@@ -61,7 +61,7 @@ class JIDs(Base):
 
     # ========== RELACIÓN INVERSA ==========
     # Relación 1:1 con Auth (un usuario tiene un solo registro de JIDs)
-    auth: Mapped["Auth"] = relationship("Auth", back_populates="jids")
+    auth: Mapped[Auth] = relationship("Auth", back_populates="jids")
 
     def __repr__(self):
         """Representación legible para depuración y logs."""

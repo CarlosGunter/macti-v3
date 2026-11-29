@@ -5,7 +5,7 @@
 # identificadores únicos de Keycloak (IAM), Moodle (LMS) y Jupyter.
 
 from datetime import datetime
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
 from pydantic import EmailStr
 from sqlalchemy import Boolean, DateTime, Enum, Integer, String
@@ -54,7 +54,7 @@ class Auth(Base):
     # ========== RELACIONES CON OTRAS TABLAS ==========
 
     # Relación 1:1 obligatoria con UserProfile (MCT_user_profiles)
-    profile: Mapped["UserProfile"] = relationship(
+    profile: Mapped[UserProfile] = relationship(
         "UserProfile",
         back_populates="auth",
         uselist=False,
@@ -63,25 +63,25 @@ class Auth(Base):
 
     # Relación 1:1 con JIDs (MCT_jids)
     # Almacena los identificadores externos (Keycloak, Moodle, Jupyter)
-    jids: Mapped[Optional["JIDs"]] = relationship(
+    jids: Mapped[JIDs | None] = relationship(
         "JIDs", back_populates="auth", uselist=False, cascade="all, delete-orphan"
     )
 
     # Relación 1:N con TeacherCourseRequest (MCT_teacher_courses)
     # Un usuario puede tener múltiples solicitudes de curso como docente
-    teacher_course_requests: Mapped[list["TeacherCourseRequest"]] = relationship(
+    teacher_course_requests: Mapped[list[TeacherCourseRequest]] = relationship(
         "TeacherCourseRequest", back_populates="auth", cascade="all, delete-orphan"
     )
 
     # Relación 1:N con StudentCourseRequest (MCT_student_courses)
     # Un usuario puede tener múltiples solicitudes de curso como alumno
-    student_course_requests: Mapped[list["StudentCourseRequest"]] = relationship(
+    student_course_requests: Mapped[list[StudentCourseRequest]] = relationship(
         "StudentCourseRequest", back_populates="auth", cascade="all, delete-orphan"
     )
 
     # Relación 1:1 con VerificationToken (MCT_verification_tokens)
     # uselist=False asegura unicidad por diseño de negocio
-    verification_token: Mapped[Optional["VerificationToken"]] = relationship(
+    verification_token: Mapped[VerificationToken | None] = relationship(
         "VerificationToken",
         back_populates="auth",
         uselist=False,

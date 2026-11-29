@@ -52,7 +52,7 @@ src/
 
 ### Prerrequisitos
 
-- **Node.js** >= 18.17.0
+- **Node.js** 24.22.x (>= 24.22.0)
 - [**pnpm**](https://pnpm.io/installation) (Gestor de paquetes obligatorio)
 
 ### 1. Instalar Dependencias

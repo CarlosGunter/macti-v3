@@ -3,7 +3,7 @@ name = "MACTI-API"
 version = "0.1.0"
 description = "Backend de la plataforma MACTI."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = [
     "alembic>=1.18.4",
     "email-validator>=2.3.0",
@@ -12,7 +12,7 @@ dependencies = [
     "loguru>=0.7.3",
     "pre-commit>=4.3.0",
     "psycopg[binary,pool]>=3.3.4",
-    "pydantic>=2.12.3",
+    "pydantic>=2.14.0",
     "pydantic-settings>=2.11.0",
     "python-jose>=3.5.0",
     "redis>=8.0.1",
@@ -27,7 +27,7 @@ entrypoint = "app.main:app"
 [dependency-groups]
 dev = [
     "pre-commit>=4.3.0",
-    "ruff>=0.14.2",
+    "ruff>=0.17.0",
 ]
 
 [tool.ruff]
@@ -45,3 +45,4 @@ lint.ignore = ["E501", "B008"]  # Ignora línea larga, el formateador se encarga
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
+pythonVersion = "3.15"
