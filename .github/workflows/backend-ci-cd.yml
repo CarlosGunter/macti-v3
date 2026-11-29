@@ -14,7 +14,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}-backend
-  PYTHON_VERSION: "3.12"
+  PYTHON_VERSION: "3.15"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
