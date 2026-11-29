@@ -117,3 +117,28 @@
   --sidebar-border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
   --sidebar-ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
 }
+
+@keyframes show {
+  from {
+    opacity: 0.8;
+    scale: 90%;
+  }
+
+  to {
+    opacity: 1;
+    scale: 100%;
+  }
+}
+
+@utility animate-scroll-show {
+  @supports (animation-timeline: view()) {
+    view-timeline-name: --element;
+    view-timeline-axis: block;
+
+    animation-timeline: --element;
+    animation-name: show;
+
+    animation-range: entry 25% cover 30%;
+    animation-fill-mode: both;
+  }
+}
