@@ -5,13 +5,17 @@ import type { StaticImageData } from "next/image";
 import Image from "next/image";
 
 interface Institute {
-  id: string;
   name: string;
   details: string;
   image: StaticImageData;
 }
 
-export default function InstituteCard({ id, name, details, image }: Institute) {
+/**
+ * Tarjeta interactiva para mostrar un instituto o dependencia y navegar a su vista.
+ *
+ * @param props Propiedades del instituto (`name`, `details` e `image`).
+ */
+export default function InstituteCard({ name, details, image }: Institute) {
   return (
     <article>
       <Link

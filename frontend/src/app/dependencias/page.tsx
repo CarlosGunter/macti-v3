@@ -13,7 +13,7 @@ export default function Dependencias() {
           </h2>
           <section className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
             {Object.entries(institutes).map(([key, institute]) => (
-              <InstituteCard key={key} id={key} {...institute} />
+              <InstituteCard key={key} {...institute} />
             ))}
           </section>
         </main>
