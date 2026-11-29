@@ -40,7 +40,7 @@ export function AutenticatedHeader({ institute, session }: AutenticatedHeaderPro
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="focus:outline-none rounded-full transition-all hover:scale-105"
+          className="hidden md:block focus:outline-none rounded-full transition-all hover:scale-105"
         >
           <Avatar size="lg">
             <AvatarFallback className="bg-background-avatar text-foreground-avatar text-lg font-semibold">

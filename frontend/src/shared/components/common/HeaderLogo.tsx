@@ -45,7 +45,7 @@ export function HeaderLogo({ institute, homePage = "/" }: HeaderLogoProps) {
           ? "Ir a la página principal"
           : `Ir a la página principal de ${institute}`
       }
-      className="w-37.5 transform hover:-translate-y-0.5 duration-200"
+      className="w-24 sm:w-32 md:w-37.5 shrink-0 transform hover:-translate-y-0.5 duration-200"
     >
       <MACTILogo className="w-full h-auto" />
     </Link>
