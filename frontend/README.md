@@ -1,7 +1,5 @@
 # 📚 MACTI Frontend
 
-> 🎓 **M**ateriales didácticos para **A**nálisis **C**omputacional **T**écnico y **I**nvestigación
-
 Una plataforma web moderna y dashboard centralizado construido con Next.js que consolida la administración de usuarios, la gestión de cursos y el flujo de aprendizaje de MACTI, ofreciendo soporte multitenant y acceso a materiales didácticos, simulaciones y cuadernos interactivos para cursos de Análisis Numérico y Ecuaciones Diferenciales.
 
 ---

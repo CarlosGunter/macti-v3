@@ -1,14 +1,12 @@
 # 📚 MACTI (Monorepositorio)
 
-> **M**ateriales didácticos para **A**nálisis **C**omputacional **T**écnico e **I**nvestigación.
-
-Este repositorio es un monorrepo que alberga los componentes principales del proyecto MACTI, una plataforma educativa moderna diseñada para complementar cursos semestrales de Análisis Numérico y Ecuaciones Diferenciales mediante ejemplos prácticos y aplicaciones de conceptos abstractos.
+Este repositorio es un monorepo que alberga los componentes principales del proyecto MACTI, una plataforma educativa moderna diseñada para complementar cursos semestrales de Análisis Numérico y Ecuaciones Diferenciales mediante ejemplos prácticos y aplicaciones de conceptos abstractos.
 
 ---
 
 ## 🏗️ Estructura del Monorepositorio
 
-El proyecto está estructurado como un monorrepo que contiene dos partes principales:
+El proyecto está estructurado como un monorepo que contiene dos partes principales:
 
 ### 1. [📚 Frontend](./frontend)
 Una aplicación web interactiva y moderna construida para ofrecer la mejor experiencia educativa.
