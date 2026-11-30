@@ -21,7 +21,7 @@ export default async function Layout({ children, params }: LayoutProps) {
       <QueryContextProvider>
         <div className="w-full flex flex-col items-center gap-6">
           <Header institute={institute} />
-          <div className="w-11/12 p-2 sm:p-0">{children}</div>
+          <main className="w-11/12 p-2 sm:p-0">{children}</main>
         </div>
       </QueryContextProvider>
     </RuntimeRecoveryBoundary>

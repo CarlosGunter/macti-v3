@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { fetchCoursesServer } from "@/domains/courses/services/fetchCoursesServer";
 import ListCourseRequestsStudent from "@/domains/users/components/ListCourseRequestsStudents";
+import { NO_INDEX_ROBOTS } from "@/shared/config/seo";
 
 export const metadata: Metadata = {
-  title: "Solicitudes de Alumnos | MACTI",
+  title: "Solicitudes de Alumnos",
   description: "Revisa las solicitudes de los estudiantes para este curso",
+  robots: NO_INDEX_ROBOTS,
 };
 
 interface SolicitudesPageProps {

@@ -2,11 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MACTILogo from "@/assets/logos/MactiLogo";
 import AccountRequestForm from "@/domains/register/components/AccountRequestForm";
+import { buildCanonicalUrl } from "@/shared/config/seo";
 import { QueryContextProvider } from "@/shared/providers/QueryProvider";
 
+const PAGE_TITLE = "Registro de Alumno";
+const PAGE_DESCRIPTION =
+  "Solicita una cuenta de estudiante para acceder a los cursos, materiales didácticos y recursos de tu dependencia en MACTI UNAM.";
+const CANONICAL_URL = buildCanonicalUrl("/registro");
+
 export const metadata: Metadata = {
-  title: "Registro Alumno | MACTI",
-  description: "Solicita una cuenta para acceder a los cursos de tu instituto",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: CANONICAL_URL,
+  },
+  openGraph: {
+    title: `${PAGE_TITLE} | MACTI`,
+    description: PAGE_DESCRIPTION,
+    url: CANONICAL_URL,
+  },
+  twitter: {
+    title: `${PAGE_TITLE} | MACTI`,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 interface RegistroPageProps {

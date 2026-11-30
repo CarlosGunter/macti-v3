@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import MACTILogo from "@/assets/logos/MactiLogo";
 import CreateAccount from "@/domains/register/components/CreateAccoutForm";
 import { fetchAccountInfo } from "@/domains/register/services/fetchAccountInfo";
+import { NO_INDEX_ROBOTS } from "@/shared/config/seo";
 
 export const metadata: Metadata = {
-  title: "Confirmación de Cuenta | MACTI",
+  title: "Confirmación de Cuenta",
   description: "Confirma tu cuenta para acceder a los cursos de tu instituto",
+  robots: NO_INDEX_ROBOTS,
 };
 
 interface ConfirmacionPageProps {

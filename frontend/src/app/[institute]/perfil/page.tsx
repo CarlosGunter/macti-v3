@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { ProfileCard } from "@/domains/users/components/ui/ProfileCard";
 import ProfileTabs from "@/shared/components/common/ProfileTabs";
+import { NO_INDEX_ROBOTS } from "@/shared/config/seo";
 
 export const metadata: Metadata = {
-  title: "Perfil | MACTI",
+  title: "Perfil",
   description: "Revisa tu perfil, cursos y solicitudes dentro de tu instituto",
+  robots: NO_INDEX_ROBOTS,
 };
 
 interface PerfilPageProps {
