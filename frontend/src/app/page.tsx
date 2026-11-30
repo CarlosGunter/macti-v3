@@ -1,8 +1,35 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "@/assets/icons/arrow";
 import { Quetzalcoatl } from "@/assets/QuetzalcoatlMacti";
 import { HeaderBasic } from "@/shared/components/common/HeaderBasic";
+import {
+  buildCanonicalUrl,
+  SITE_DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+} from "@/shared/config/seo";
 
+export const metadata: Metadata = {
+  title: SITE_DEFAULT_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: buildCanonicalUrl("/"),
+  },
+  openGraph: {
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DESCRIPTION,
+    url: buildCanonicalUrl("/"),
+  },
+  twitter: {
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+/**
+ * Página de inicio de MACTI con acceso directo a la información institucional
+ * y al directorio de dependencias de la UNAM.
+ */
 export default function Home() {
   return (
     <>
@@ -33,7 +60,11 @@ export default function Home() {
           </div>
         </div>
         <div className="lg:col-span-5 flex justify-center items-center">
-          <Quetzalcoatl className="w-auto h-auto object-cover rounded-[2.5rem] shadow-xl animate-in fade-in zoom-in-90 slide-in-from-bottom-6 duration-700 ease-out fill-mode-both" />
+          <Quetzalcoatl
+            role="img"
+            aria-label="Ilustración de Quetzalcóatl, emblema de MACTI"
+            className="w-auto h-auto object-cover rounded-[2.5rem] shadow-xl animate-in fade-in zoom-in-90 slide-in-from-bottom-6 duration-700 ease-out fill-mode-both"
+          />
         </div>
       </main>
     </>

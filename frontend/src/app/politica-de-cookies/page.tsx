@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeaderBasic } from "@/shared/components/common/HeaderBasic";
+import { JsonLd } from "@/shared/components/seo/JsonLd";
+import { buildCanonicalUrl } from "@/shared/config/seo";
+
+const PAGE_TITLE = "Política de Cookies";
+const PAGE_DESCRIPTION =
+  "Información sobre el uso de cookies técnicas y almacenamiento local en la plataforma educativa MACTI de la UNAM.";
+const CANONICAL_URL = buildCanonicalUrl("/politica-de-cookies");
 
 export const metadata: Metadata = {
-  title: "Política de Cookies | MACTI",
-  description:
-    "Información sobre el uso de cookies técnicas y almacenamiento local en la plataforma educativa MACTI de la UNAM.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: CANONICAL_URL,
+  },
+  openGraph: {
+    title: `${PAGE_TITLE} | MACTI`,
+    description: PAGE_DESCRIPTION,
+    url: CANONICAL_URL,
+  },
+  twitter: {
+    title: `${PAGE_TITLE} | MACTI`,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 const COOKIE_ITEMS = [
@@ -68,8 +86,28 @@ const PRIVACY_NOTICE_URL =
   "https://www.geofisica.unam.mx/recursos/docs/IGEF_aviso_privacidad_20190802.pdf";
 
 export default function PoliticaDeCookiesPage() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: buildCanonicalUrl("/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: PAGE_TITLE,
+        item: CANONICAL_URL,
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={structuredData} />
       <HeaderBasic />
       <main className="w-11/12 max-w-5xl mx-auto py-6 sm:py-8 space-y-8">
         <section className="w-full bg-[#0b2027] text-white py-10 px-6 sm:px-10 rounded-2xl text-center flex flex-col items-center justify-center space-y-4 border-b-4 border-border">

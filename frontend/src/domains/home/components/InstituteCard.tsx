@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/dist/client/link";
 import type { StaticImageData } from "next/image";
 import Image from "next/image";
+import Link from "next/link";
 
 interface InstituteCardProps {
   /** Nombre visible del instituto o dependencia. */
@@ -45,12 +45,12 @@ export default function InstituteCard({
         <div className="w-full h-62.5 overflow-hidden flex items-center justify-center">
           <Image
             src={image}
-            alt="Logo Instituto"
+            alt={`Imagen representativa de ${name}`}
             className="h-full w-full object-cover group-hover:saturate-150 transition-all"
           />
         </div>
         <div className="border-t border-[#0a231c]/20 p-4 text-center transition-colors">
-          <p className="text-sm font-semibold tracking-wide">{name}</p>
+          <h2 className="text-sm font-semibold tracking-wide">{name}</h2>
         </div>
       </Link>
     </article>
